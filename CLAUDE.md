@@ -32,3 +32,15 @@
 - 証明書・鍵ファイル：`*.pem`、`*.key`、`*.p12`、`*.pfx`
 
 これらのファイルへのアクセスが必要と思われる場合は、理由を説明し、先にユーザーへ確認を取ること。
+
+## デザイン規約（TriTail Design System v1.0.0）
+
+画面・見た目に関わる作業の前に、`docs/design-system/PROJECT_PROFILE.md`（この製品の決まり）と `docs/design-system/DESIGN_MASTER.md` を読む。続いて、作業に関わる規約だけを同じフォルダから読む（色：BRAND_GUIDELINES、部品：UI_GUIDELINES・COMPONENT_LIBRARY、操作：UX_GUIDELINES、文字：TYPOGRAPHY、画面幅：RESPONSIVE）。
+
+- 優先順位：この CLAUDE.md の今までのルール → PROJECT_PROFILE.md → 共通の規約。ぶつかる時は、変更前に影響と選択肢を示して確認する
+- してよい：余白・整列・読みやすさ・状態の表示・画面幅への対応の改善（機能・API・データ・認証・権限・URL は変えない）。ただし、上の「既存のデザイン・配色・レイアウトは勝手に変えず」を守り、頼まれた範囲の中だけで行う
+- 先に承認を取る：ブランドの色・ロゴ・画面構成や操作の流れの大きな変更、新しいライブラリや有料サービス
+- しない：動かないボタン・ダミーのリンク、色だけで状態を伝えること、見ていない画面を「確認済み」と報告すること、規約を黙って変えること
+- 色や余白：`assets/css/design-tokens.css` の `--tt-…` を優先する。新しいページでも `style.css` の前に読み込む
+- 終わったら `docs/design-system/DESIGN_QA.md` で点検し、評価・確認した画面幅・未確認のことを報告する
+- スライド・PDF・Word は、スキル `tritail-design` の決まりに従う

@@ -143,7 +143,7 @@ function initBcpDiagnosis() {
     if (score >= 14) return { grade: 'A', title: '防災対策 良好', color: var_gold() };
     if (score >= 9)  return { grade: 'B', title: '改善が必要', color: var_orange() };
     if (score >= 5)  return { grade: 'C', title: '緊急対応が必要', color: '#e53e3e' };
-    return              { grade: 'D', title: '非常に危険な状態', color: '#c53030' };
+    return              { grade: 'D', title: '非常に危険な状態', color: '#f56565' };
   }
 
   function var_gold()   { return '#D6A33A'; }
