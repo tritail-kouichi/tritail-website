@@ -1,0 +1,59 @@
+/* TriTail Design System v1.0.0 の設定値（会社サイト用）。
+   変数だけを置く。色は style.css の今の色を指すので、読み込んでも見た目は変わらない。
+   元の値と決まりは docs/design-system/ を見る。 */
+:root {
+  /* Brand（ロゴの金・橙・茶） */
+  --tt-color-brand-900: var(--brown-dark);
+  --tt-color-brand-700: var(--brown);
+  --tt-color-primary-600: var(--gold);      /* 上に置く文字は brand-700 */
+  --tt-color-primary-700: var(--gold-dark);
+  --tt-color-accent-500: var(--orange);
+
+  /* Surfaces and text */
+  --tt-color-bg: var(--gray);
+  --tt-color-surface: var(--white);
+  --tt-color-text: var(--text);
+  --tt-color-muted: var(--text-sub);
+  --tt-color-border: var(--border);
+
+  /* Semantic */
+  --tt-color-success: #15803D;
+  --tt-color-warning: #B45309;
+  --tt-color-danger: #B42318;
+
+  /* Spacing: 4px base */
+  --tt-space-1: 4px;
+  --tt-space-2: 8px;
+  --tt-space-3: 12px;
+  --tt-space-4: 16px;
+  --tt-space-5: 20px;
+  --tt-space-6: 24px;
+  --tt-space-8: 32px;
+  --tt-space-10: 40px;
+  --tt-space-12: 48px;
+  --tt-space-16: 64px;
+
+  /* Radius */
+  --tt-radius-sm: var(--radius);
+  --tt-radius-md: 10px;
+  --tt-radius-lg: var(--radius-lg);
+
+  /* Elevation */
+  --tt-shadow-sm: 0 1px 2px rgb(16 24 40 / 6%);
+  --tt-shadow-md: 0 4px 12px rgb(16 24 40 / 8%);
+
+  /* Typography */
+  --tt-font-sans: var(--font);
+  --tt-text-xs: 12px;
+  --tt-text-sm: 14px;
+  --tt-text-md: 16px;
+  --tt-text-lg: 18px;
+  --tt-heading-sm: 20px;
+  --tt-heading-md: 24px;
+  --tt-heading-lg: 32px;
+
+  /* Motion */
+  --tt-motion-fast: 120ms;
+  --tt-motion-normal: 200ms;
+  --tt-ease-standard: cubic-bezier(.2, 0, 0, 1);
+}
