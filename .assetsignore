@@ -4,7 +4,7 @@ wrangler.toml
 CLAUDE.md
 README.md
 .claude/
-docs/
+/docs/
 assets/images/ogp.html
 .git/
 .gitignore
