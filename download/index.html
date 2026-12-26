@@ -20,6 +20,9 @@
   <link rel="stylesheet" href="/assets/css/style.css?v=20261222">
   <link rel="stylesheet" href="/assets/css/disaster.css?v=20261222">
 
+  <!-- Cloudflare Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -180,6 +183,12 @@
             いただいた情報は資料送付・TriTailからのご連絡のみに使用します。
           </p>
 
+          <!-- Cloudflare Turnstile -->
+          <div class="form-group">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAADqPiPtD3XNJr5o-" data-theme="light"></div>
+            <span class="form-error" id="downloadError" role="alert" aria-live="polite"></span>
+          </div>
+
           <div class="form-submit">
             <button type="submit" class="btn btn--gold btn--lg btn-arrow" id="downloadSubmit">資料をダウンロードする</button>
           </div>
@@ -190,7 +199,7 @@
           <span class="download-success__icon">✅</span>
           <h3 class="download-success__title">ありがとうございます！</h3>
           <p class="download-success__text">
-            ご登録いただいたメールアドレスに確認メールをお送りしました。<br>
+            お申し込みを受け付けました。<br>
             以下のリンクからすぐにダウンロードいただけます。
           </p>
           <div class="download-links">
@@ -205,7 +214,6 @@
             </a>
           </div>
           <p style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 24px;">
-            ※ ダウンロードリンクはメールにもお送りしました。<br>
             ※ PDFファイルを開くにはAdobe Acrobat Readerが必要です。
           </p>
           <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
@@ -280,6 +288,6 @@
 </footer>
 
 <script src="/assets/js/main.js"></script>
-<script src="/assets/js/disaster.js?v=20261222"></script>
+<script src="/assets/js/disaster.js?v=20261226"></script>
 </body>
 </html>

@@ -334,14 +334,29 @@ function initDownloadForm() {
   const form    = document.getElementById('downloadForm');
   const success = document.getElementById('downloadSuccess');
   const btn     = document.getElementById('downloadSubmit');
+  const error   = document.getElementById('downloadError');
   if (!form) return;
+
+  const showError = msg => {
+    if (!error) return;
+    error.textContent = msg;
+    error.classList.toggle('is-visible', Boolean(msg));
+  };
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (btn) { btn.disabled = true; btn.textContent = '送信中...'; }
+    showError('');
+    if (!form.reportValidity()) return;
 
     const data = Object.fromEntries(new FormData(form).entries());
-    data.message = '【資料ダウンロード申込】業種:' + data.industry + ' 従業員数:' + data.employee_count + '名';
+    if (!data['cf-turnstile-response']) {
+      showError('セキュリティ確認（ロボット認証）が終わってから、もう一度押してください。');
+      return;
+    }
+    data.subject = '資料ダウンロード申込';
+    data.message = '【資料ダウンロード申込】業種:' + data.industry + ' 従業員数:' + data.employee_count;
+
+    if (btn) { btn.disabled = true; btn.textContent = '送信中...'; }
 
     try {
       const res = await fetch('/api/contact', {
@@ -358,7 +373,9 @@ function initDownloadForm() {
       }
     } catch {
       if (btn) { btn.disabled = false; btn.textContent = '資料をダウンロードする'; }
-      alert('送信に失敗しました。しばらく経ってから再度お試しいただくか、info@tritail.co.jp までご連絡ください。');
+      /* 確認の結果は1回しか使えないため、やり直せるように取り直す */
+      if (window.turnstile) window.turnstile.reset(form.querySelector('.cf-turnstile'));
+      showError('送信に失敗しました。しばらく経ってから再度お試しいただくか、info@tritail.co.jp までご連絡ください。');
     }
   });
 }
